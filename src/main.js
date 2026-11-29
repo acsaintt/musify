@@ -1,5 +1,6 @@
 import { search } from './api.js';
-import { fetchSpotify, enrichTracks } from './spotify.js';
+import { fetchSpotify, fetchSpotifyArtists, enrichTracks } from './spotify.js';
+import { POP_ARTISTS, pickTracks, interleave } from './home.js';
 import { createQueue, current, next, prev, toggleShuffle } from './queue.js';
 
 const $ = (id) => document.getElementById(id);
@@ -17,6 +18,23 @@ async function load(term, label) {
     renderArtists(sp?.artists ?? []);
     $('status').textContent = tracks.length ? '' : 'Nenhuma música encontrada.';
     render();
+  } catch (e) {
+    $('status').textContent = 'Não foi possível carregar. Tente novamente.';
+  }
+}
+
+async function loadHome() {
+  $('status').textContent = 'Carregando…';
+  $('title').textContent = 'Em alta no pop';
+  try {
+    const [lists, sp] = await Promise.all([
+      Promise.all(POP_ARTISTS.map((n) => search(n, undefined, 4).then((r) => pickTracks(r, n, 2)).catch(() => []))),
+      fetchSpotifyArtists(POP_ARTISTS).catch(() => null),
+    ]);
+    queue = { ...createQueue(interleave(lists)), shuffle: queue.shuffle };
+    $('status').textContent = queue.tracks.length ? '' : 'Não foi possível carregar. Tente novamente.';
+    render();
+    renderArtists(sp?.artists ?? []);
   } catch (e) {
     $('status').textContent = 'Não foi possível carregar. Tente novamente.';
   }
@@ -89,9 +107,12 @@ $('search').addEventListener('input', (e) => {
   if (term.length > 1) timer = setTimeout(() => load(term), 400);
 });
 document.querySelectorAll('.sidebar a').forEach((a) =>
-  a.addEventListener('click', (e) => { e.preventDefault(); load(a.dataset.term, a.textContent); }));
+  a.addEventListener('click', (e) => {
+    e.preventDefault();
+    a.dataset.term === 'home' ? loadHome() : load(a.dataset.term, a.textContent);
+  }));
 document.addEventListener('keydown', (e) => {
   if (e.code === 'Space' && e.target === document.body) { e.preventDefault(); $('play').click(); }
 });
 
-load('top hits', 'Em alta');
+loadHome();

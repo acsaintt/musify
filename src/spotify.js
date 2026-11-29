@@ -36,3 +36,9 @@ export async function fetchSpotify(term, fetchImpl = fetch) {
   if (!res.ok) throw new Error('Spotify indisponível');
   return res.json();
 }
+
+export async function fetchSpotifyArtists(names, fetchImpl = fetch) {
+  const res = await fetchImpl(`/api/spotify?artists=${encodeURIComponent(names.join(','))}`);
+  if (!res.ok) throw new Error('Spotify indisponível');
+  return res.json();
+}

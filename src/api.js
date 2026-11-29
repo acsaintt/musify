@@ -10,8 +10,8 @@ export function normalize(item) {
   };
 }
 
-export async function search(term, fetchImpl = fetch) {
-  const url = `https://itunes.apple.com/search?term=${encodeURIComponent(term)}&media=music&entity=song&limit=24&country=BR`;
+export async function search(term, fetchImpl = fetch, limit = 24) {
+  const url = `https://itunes.apple.com/search?term=${encodeURIComponent(term)}&media=music&entity=song&limit=${limit}&country=BR`;
   const res = await fetchImpl(url);
   if (!res.ok) throw new Error(`Erro ${res.status} ao buscar músicas`);
   const data = await res.json();
