@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Musify</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎧</text></svg>">
+  <link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <h1>🎧 Musify</h1>
+    <nav>
+      <a href="#" data-term="top hits">Início</a>
+      <a href="#" data-term="rock">Rock</a>
+      <a href="#" data-term="mpb">MPB</a>
+      <a href="#" data-term="funk">Funk</a>
+      <a href="#" data-term="pop">Pop</a>
+    </nav>
+  </aside>
+  <main>
+    <input id="search" type="search" placeholder="O que você quer ouvir?" aria-label="Buscar músicas" autocomplete="off">
+    <h2 id="title">Em alta</h2>
+    <p id="status" role="status"></p>
+    <section id="grid" class="grid"></section>
+  </main>
+  <footer class="player">
+    <div class="now"><img id="cover" alt="" hidden><div><strong id="np-title">Nada tocando</strong><small id="np-artist"></small></div></div>
+    <div class="controls">
+      <div class="buttons">
+        <button id="shuffle" title="Aleatório" aria-pressed="false">🔀</button>
+        <button id="prev" title="Anterior">⏮</button>
+        <button id="play" class="play" title="Tocar/Pausar">▶</button>
+        <button id="next" title="Próxima">⏭</button>
+      </div>
+      <input id="progress" type="range" min="0" max="100" value="0" aria-label="Progresso">
+    </div>
+    <input id="volume" type="range" min="0" max="1" step="0.01" value="0.8" aria-label="Volume">
+  </footer>
+  <audio id="audio"></audio>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
