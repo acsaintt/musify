@@ -2,9 +2,9 @@
 
 Clone do Spotify feito com **JavaScript puro (ES Modules)**. Busca músicas, toca previews de 30 segundos, controla fila, volume e modo aleatório.
 
-[![CI](https://github.com/SEU-USUARIO/musify/actions/workflows/ci.yml/badge.svg)](https://github.com/SEU-USUARIO/musify/actions)
+[![CI](https://github.com/acsaintt/musify/actions/workflows/ci.yml/badge.svg)](https://github.com/acsaintt/musify/actions)
 
-🔗 **Demo online:** https://SEU-DEPLOY.vercel.app  <!-- troque após o deploy -->
+🔗 **Demo online:** https://musify-ecru-six.vercel.app  <!-- troque após o deploy -->
 
 ![Musify](docs/screenshot.png) <!-- adicione um print em docs/screenshot.png -->
 
@@ -25,7 +25,7 @@ HTML, CSS, JavaScript (ES Modules) · [iTunes Search API](https://developer.appl
 
 ### Local
 ```bash
-git clone https://github.com/SEU-USUARIO/musify.git
+git clone https://github.com/acsaintt/musify.git
 cd musify
 npm start        # abre em http://localhost:8080
 ```
