@@ -11,6 +11,7 @@ Clone do Spotify feito com **JavaScript puro (ES Modules)**. Busca músicas, toc
 ## ✨ Funcionalidades
 
 - Busca de músicas com debounce
+- Faixa de artistas com foto e link para o Spotify
 - Player com play/pause, próxima, anterior, barra de progresso e volume
 - Modo aleatório e avanço automático da fila
 - Atalho de teclado: `Espaço` para tocar/pausar
@@ -18,7 +19,7 @@ Clone do Spotify feito com **JavaScript puro (ES Modules)**. Busca músicas, toc
 
 ## 🛠 Tecnologias
 
-HTML, CSS, JavaScript (ES Modules) · [iTunes Search API](https://developer.apple.com/library/archive/documentation/AudioVideo/Conceptual/iTuneSearchAPI/) (gratuita, sem chave) · Node `node:test` · GitHub Actions · Docker + Nginx
+HTML, CSS, JavaScript (ES Modules) · [iTunes Search API](https://developer.apple.com/library/archive/documentation/AudioVideo/Conceptual/iTuneSearchAPI/) (gratuita, sem chave) · Spotify Web API · Vercel Functions · Node `node:test` · GitHub Actions · Docker + Nginx
 
 ## 🚀 Como rodar
 
@@ -34,6 +35,17 @@ npm start        # abre em http://localhost:8080
 docker compose up --build   # http://localhost:8080
 ```
 
+## 🟢 Integração com o Spotify (artistas e imagens)
+
+As **fotos dos artistas** e as **capas** vêm da Web API do Spotify, por uma função serverless (`api/spotify.js`) que guarda o Client Secret no servidor.
+
+1. Crie um app em [developer.spotify.com/dashboard](https://developer.spotify.com/dashboard).
+2. Defina `SPOTIFY_CLIENT_ID` e `SPOTIFY_CLIENT_SECRET` (veja `.env.example`). No Vercel: *Settings → Environment Variables*.
+3. Para testar localmente com a função: `npx vercel dev`.
+
+> O áudio continua vindo da iTunes API, porque o Spotify não oferece mais previews. Sem as credenciais (ou com `npm start`/Docker), o app funciona normalmente, só sem a faixa de artistas do Spotify.
+> Apps em Development Mode exigem conta Premium e a busca retorna no máximo 10 itens por página.
+
 ## ✅ Testes
 ```bash
 npm test
@@ -43,8 +55,10 @@ A lógica da fila (`src/queue.js`) e a camada de API (`src/api.js`) são funçõ
 ## 📁 Estrutura
 ```
 index.html
+api/spotify.js # função serverless (token + busca)
 src/
-  api.js       # busca e normalização dos dados
+  api.js       # busca de músicas (iTunes)
+  spotify.js   # artistas e capas (Spotify)
   queue.js     # lógica da fila (next, prev, shuffle)
   main.js      # interface e eventos
   styles.css
