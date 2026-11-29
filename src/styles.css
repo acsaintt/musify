@@ -37,3 +37,11 @@ input[type=range] { accent-color:var(--green); width:100%; }
   .player { grid-template-columns:1fr auto; }
   #volume { display:none; }
 }
+.artists { display:flex; gap:20px; overflow-x:auto; padding:8px 0 20px; }
+.artist { display:flex; flex-direction:column; align-items:center; gap:6px; width:130px; flex:none; }
+.artist button { display:flex; flex-direction:column; align-items:center; gap:10px; color:var(--text); font-size:.9rem; }
+.artist img { width:110px; height:110px; border-radius:50%; object-fit:cover; background:var(--hover); }
+.artist button:hover img { outline:2px solid var(--green); }
+.artist strong { max-width:130px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.artist a { color:var(--muted); font-size:.72rem; text-decoration:none; }
+.artist a:hover { color:var(--green); }

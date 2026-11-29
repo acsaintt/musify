@@ -1,4 +1,5 @@
 import { search } from './api.js';
+import { fetchSpotify, enrichTracks } from './spotify.js';
 import { createQueue, current, next, prev, toggleShuffle } from './queue.js';
 
 const $ = (id) => document.getElementById(id);
@@ -11,13 +12,29 @@ async function load(term, label) {
   $('status').textContent = 'Carregando…';
   $('title').textContent = label ?? `Resultados para “${term}”`;
   try {
-    const tracks = await search(term);
-    queue = { ...createQueue(tracks), shuffle: queue.shuffle };
+    const [tracks, sp] = await Promise.all([search(term), fetchSpotify(term).catch(() => null)]);
+    queue = { ...createQueue(sp ? enrichTracks(tracks, sp) : tracks), shuffle: queue.shuffle };
+    renderArtists(sp?.artists ?? []);
     $('status').textContent = tracks.length ? '' : 'Nenhuma música encontrada.';
     render();
   } catch (e) {
     $('status').textContent = 'Não foi possível carregar. Tente novamente.';
   }
+}
+
+function renderArtists(artists) {
+  const box = $('artists');
+  box.hidden = artists.length === 0;
+  box.replaceChildren(...artists.map((a) => {
+    const d = document.createElement('div');
+    d.className = 'artist';
+    d.innerHTML = '<button><img alt=""><strong></strong></button><a target="_blank" rel="noopener">Abrir no Spotify ↗</a>';
+    d.querySelector('img').src = a.image;
+    d.querySelector('strong').textContent = a.name;
+    d.querySelector('button').onclick = () => load(a.name);
+    d.querySelector('a').href = a.url;
+    return d;
+  }));
 }
 
 function render() {
